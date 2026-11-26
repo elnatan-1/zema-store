@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900" fill="none">
+<defs>
+ <linearGradient id="smokeA" x1="60" y1="0" x2="690" y2="240" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#11120F" stop-opacity=".98"/><stop offset=".35" stop-color="#24241F" stop-opacity=".9"/><stop offset=".72" stop-color="#34332D" stop-opacity=".48"/><stop offset="1" stop-color="#34332D" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="smokeB" x1="1080" y1="900" x2="1780" y2="650" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#262620" stop-opacity="0"/><stop offset=".28" stop-color="#34332D" stop-opacity=".55"/><stop offset=".68" stop-color="#171814" stop-opacity=".94"/><stop offset="1" stop-color="#0E0F0D" stop-opacity=".98"/>
+ </linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1800" y2="900" gradientUnits="userSpaceOnUse">
+  <stop stop-color="#8B5B20"/><stop offset=".25" stop-color="#F4D58A"/><stop offset=".55" stop-color="#B47A2B"/><stop offset=".78" stop-color="#FFE5A0"/><stop offset="1" stop-color="#9C671F"/>
+ </linearGradient>
+ <filter id="soften" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="texture" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="3" seed="12" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+</defs>
+<!-- Upper-left flowing smoke -->
+<path d="M0 0H760C690 38 655 72 580 82C490 94 451 49 374 72C296 95 268 177 173 190C97 201 49 166 0 205V0Z" fill="url(#smokeA)" filter="url(#texture)"/>
+<path d="M0 176C112 87 211 92 304 111C424 136 504 148 606 95C660 67 703 34 757 0" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M0 197C108 130 189 129 276 143C391 162 490 179 589 127" stroke="#C6B49A" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+<!-- Lower-right flowing smoke -->
+<path d="M980 900C1070 848 1130 825 1222 838C1332 854 1381 901 1490 861C1604 819 1660 737 1800 686V900H980Z" fill="url(#smokeB)" filter="url(#texture)"/>
+<path d="M1060 900C1168 841 1217 817 1313 837C1423 860 1485 887 1587 830C1682 777 1740 714 1800 687" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M1175 900C1270 858 1341 861 1420 878C1528 902 1625 839 1710 773" stroke="#D4C2A4" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+<!-- Right-edge wisp -->
+<path d="M1800 300C1740 360 1727 424 1756 492C1784 559 1767 622 1800 678V300Z" fill="#171814" fill-opacity=".48" filter="url(#soften)"/>
+<path d="M1800 328C1752 388 1752 438 1777 493C1796 535 1787 590 1800 620" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

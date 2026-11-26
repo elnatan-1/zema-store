@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" fill="none">
+  <defs>
+    <pattern id="zema-tibeb" width="180" height="180" patternUnits="userSpaceOnUse">
+      <g stroke="#A47B50" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" opacity="0.88">
+        <!-- Central woven diamond -->
+        <path d="M90 18 L132 60 L90 102 L48 60 Z"/>
+        <path d="M90 34 L116 60 L90 86 L64 60 Z"/>
+        <path d="M90 48 L102 60 L90 72 L78 60 Z"/>
+        <!-- Fine stepped geometry -->
+        <path d="M90 18 V4 M90 102 V116 M48 60 H34 M132 60 H146"/>
+        <path d="M69 39 L58 28 M111 39 L122 28 M69 81 L58 92 M111 81 L122 92"/>
+        <!-- Small lozenges on the horizontal rhythm -->
+        <path d="M18 60 L30 48 L42 60 L30 72 Z"/>
+        <path d="M138 60 L150 48 L162 60 L150 72 Z"/>
+        <!-- Top and bottom stitch marks -->
+        <path d="M82 12 H98 M82 108 H98 M24 52 V68 M156 52 V68"/>
+        <path d="M30 30 L38 38 M142 82 L150 90 M150 30 L142 38 M38 82 L30 90"/>
+      </g>
+      <g fill="#C69A63" opacity="0.9">
+        <circle cx="90" cy="60" r="2.3"/>
+        <circle cx="30" cy="60" r="1.8"/>
+        <circle cx="150" cy="60" r="1.8"/>
+        <circle cx="90" cy="4" r="1.8"/>
+        <circle cx="90" cy="116" r="1.8"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="720" height="180" fill="url(#zema-tibeb)"/>
+</svg>

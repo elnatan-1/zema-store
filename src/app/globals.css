@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F4F0E7;
+  --foreground: #20231F;
+  --accent: #A47B50;
+  --muted: #77756E;
+  --border: #DED8CC;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
+  margin: 0;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Delicate fashion line-art watermark, intentionally very faint. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560' fill='none'%3E%3Cg stroke='%23B99A78' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M82 55l-15 12-13 7 15 28 13-5-5 30-17 78h83l-17-78-5-30 13 5 15-28-13-7-15-12-17 22-17-22Z'/%3E%3Cpath d='M82 55c3 13 23 13 26 0M65 132h64M374 260h100l-8 105h-84l-8-105ZM394 261v-16c0-20 10-32 30-32s30 12 30 32v16M66 350c19 1 31-8 42-24l15-20 24 11 12 23 32 17c11 6 17 14 17 24v10H61c-9 0-14-5-14-13 0-10 7-22 19-28ZM365 448c18-5 32-19 43-38l20-33 19 9-7 35c-2 11 3 20 15 27l20 12c7 4 9 12 5 18H350c-8 0-12-5-10-12 2-8 11-14 25-18Z'/%3E%3Cpath d='M500 78l17 17-17 17-17-17 17-17Zm0 8 9 9-9 9-9-9 9-9Zm-17 9h34m-17-17v34'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 560px 560px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #A47B50;
+  color: white;
+}
+
+/*
+  Charcoal smoke is confined to the hero edges.
+  Multiple soft radial layers create a flowing, mist-like effect
+  without placing dark shapes behind the headline or photograph.
+*/
+.zema-smoke {
+  width: min(48vw, 720px);
+  height: 190px;
+  opacity: 0.9;
+  filter: blur(18px);
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(24, 25, 22, 0.82) 0%, rgba(24, 25, 22, 0.48) 19%, transparent 52%),
+    radial-gradient(ellipse at 34% 0%, rgba(35, 35, 31, 0.58) 0%, rgba(35, 35, 31, 0.28) 23%, transparent 58%),
+    radial-gradient(ellipse at 62% 12%, rgba(45, 44, 39, 0.42) 0%, transparent 54%);
+  pointer-events: none;
+}
+
+.zema-smoke-top {
+  top: -112px;
+  left: -100px;
+  transform: rotate(-7deg);
+  border-radius: 0 0 55% 35%;
+}
+
+.zema-smoke-bottom {
+  right: -130px;
+  bottom: -130px;
+  transform: rotate(174deg);
+  border-radius: 0 0 55% 35%;
+}
+
+@media (max-width: 767px) {
+  .zema-smoke {
+    width: 82vw;
+    height: 115px;
+    filter: blur(22px);
+    opacity: 0.65;
+  }
+
+  .zema-smoke-top {
+    top: -82px;
+    left: -115px;
+  }
+
+  .zema-smoke-bottom {
+    right: -150px;
+    bottom: -85px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
