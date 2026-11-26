@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import ConditionalWhatsAppButton from "@/components/layout/ConditionalWhatsAppButton";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
@@ -19,7 +20,9 @@ export default function RootLayout({
       <body>
         <LanguageProvider>
           {children}
-          <ConditionalWhatsAppButton />
+          <Suspense fallback={null}>
+            <ConditionalWhatsAppButton />
+          </Suspense>
         </LanguageProvider>
       </body>
     </html>
